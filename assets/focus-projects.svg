@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="588" viewBox="0 0 1200 588" role="img" aria-label="Main focus projects: NLP and App Development">
+  <title>Main focus projects: NLP and App Development</title>
+  <desc>NLP projects: MaringGPT (Python, Hugging Face), Maring Translator (English to Maring with mT5, in progress), KomoTokenizer (BPE tokenizer GUI for Maring's agglutinative morphology). App Development: HealthPulse Manipur (Kotlin, Compose, Firebase healthcare app, in progress). Linux, security and networking.</desc>
+  <style>
+    @keyframes projHalo { 0%, 100% { opacity: 0; } 8% { opacity: 0.85; } 22% { opacity: 0; } }
+    @keyframes dotBreathe { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.55; } }
+    @keyframes stripBeamMove { 0% { transform: translateX(-260px); } 100% { transform: translateX(1180px); } }
+    .stripBeam { animation: stripBeamMove 8s ease-in-out infinite; }
+    .halo0 { animation: projHalo 7.5s ease-in-out 0.00s infinite; }
+    .dotGlow0 { animation: dotBreathe 2.6s ease-in-out 0.00s infinite; }
+    .halo1 { animation: projHalo 7.5s ease-in-out 1.10s infinite; }
+    .dotGlow1 { animation: dotBreathe 2.6s ease-in-out 0.45s infinite; }
+    .halo2 { animation: projHalo 7.5s ease-in-out 2.20s infinite; }
+    .dotGlow2 { animation: dotBreathe 2.6s ease-in-out 0.90s infinite; }
+    .halo3 { animation: projHalo 7.5s ease-in-out 3.30s infinite; }
+    .dotGlow3 { animation: dotBreathe 2.6s ease-in-out 1.35s infinite; }
+    .halo4 { animation: projHalo 7.5s ease-in-out 4.4s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .halo, .dotGlow, .stripBeam { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="projGlow" cx="0%" cy="0%" r="85%">
+      <stop offset="0%" stop-color="#0891B2" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stripBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#67E8F9" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#67E8F9" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="stripClip"><rect x="12" y="500" width="1176" height="76" rx="16"/></clipPath>
+  </defs>
+  <rect width="1200" height="588" rx="20" fill="#0D1117"/>
+    <g>
+    <title>MaringGPT — NLP</title>
+    <rect x="12" y="12" width="580" height="228" rx="18" fill="#161B22" stroke="#21262D"/>
+    <rect x="12" y="12" width="580" height="228" rx="18" fill="url(#projGlow)"/>
+    <rect class="halo halo0" x="12.5" y="12.5" width="579" height="227" rx="17.5" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+    <rect x="38" y="36" width="42" height="42" rx="11" fill="#0D1117" stroke="#155E75"/>
+    <g transform="translate(43,41)"><g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 L17.3 12.2 L25 15 L17.3 17.8 L14.5 25.5 L11.7 17.8 L4 15 L11.7 12.2 Z" fill="#0E2A33"/><path d="M25.5 3 L26.8 6.2 L30 7.5 L26.8 8.8 L25.5 12 L24.2 8.8 L21 7.5 L24.2 6.2 Z" stroke-width="1.8"/></g></g>
+    <rect x="92" y="43" width="51.61" height="28" rx="14" fill="#0E2A33" stroke="#155E75"/>
+    <text x="117.81" y="61.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#67E8F9">NLP</text>
+    <rect x="467.88" y="44" width="98.12" height="26" rx="13" fill="#0E2A33" stroke="#0891B2"/>
+    <circle class="dotGlow dotGlow0" cx="482.88" cy="57" r="6.5" fill="#67E8F9"/>
+    <circle cx="482.88" cy="57" r="3" fill="#67E8F9"/>
+    <text x="552" y="61.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#A5F3FC">Building</text>
+    <text x="40" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#F0F6FC">MaringGPT</text>
+    <text x="40" y="153" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#C9D1D9">An AI language model for Maring — built with</text>
+    <text x="40" y="181" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#C9D1D9">Python and Hugging Face for low-resource NLP.</text>
+    <rect x="40" y="198" width="67.98" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="73.99" y="215.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Python</text>
+    <rect x="115.98" y="198" width="110.17" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="171.06" y="215.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Hugging Face</text>
+    <rect x="234.15" y="198" width="74.83" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="271.56" y="215.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">PyTorch</text>
+  </g>
+  <g>
+    <title>Maring Translator — NLP</title>
+    <rect x="608" y="12" width="580" height="228" rx="18" fill="#161B22" stroke="#21262D"/>
+    <rect x="608" y="12" width="580" height="228" rx="18" fill="url(#projGlow)"/>
+    <rect class="halo halo1" x="608.5" y="12.5" width="579" height="227" rx="17.5" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+    <rect x="634" y="36" width="42" height="42" rx="11" fill="#0D1117" stroke="#155E75"/>
+    <g transform="translate(639,41)"><g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 H28 M23 6 L28 11 L23 16"/><path d="M28 21 H4 M9 16 L4 21 L9 26"/></g></g>
+    <rect x="688" y="43" width="51.61" height="28" rx="14" fill="#0E2A33" stroke="#155E75"/>
+    <text x="713.8" y="61.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#67E8F9">NLP</text>
+    <rect x="1044" y="44" width="118" height="26" rx="13" fill="#0D1117" stroke="#30363D"/>
+    <circle class="dotGlow dotGlow1" cx="1059" cy="57" r="6.5" fill="#22D3EE"/>
+    <circle cx="1059" cy="57" r="3" fill="#22D3EE"/>
+    <text x="1148" y="61.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">In progress</text>
+    <text x="636" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#F0F6FC">Maring Translator</text>
+    <text x="636" y="153" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#C9D1D9">English ↔ Maring neural translation powered</text>
+    <text x="636" y="181" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#C9D1D9">by mT5 for everyday communication.</text>
+    <rect x="636" y="198" width="67.98" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="669.99" y="215.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Python</text>
+    <rect x="711.98" y="198" width="50.97" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="737.47" y="215.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">mT5</text>
+    <rect x="770.95" y="198" width="92.97" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="817.44" y="215.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Translation</text>
+  </g>
+  <g>
+    <title>KomoTokenizer — NLP</title>
+    <rect x="12" y="256" width="580" height="228" rx="18" fill="#161B22" stroke="#21262D"/>
+    <rect x="12" y="256" width="580" height="228" rx="18" fill="url(#projGlow)"/>
+    <rect class="halo halo2" x="12.5" y="256.5" width="579" height="227" rx="17.5" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+    <rect x="38" y="280" width="42" height="42" rx="11" fill="#0D1117" stroke="#155E75"/>
+    <g transform="translate(43,285)"><g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="7.5" height="14" rx="2" fill="#0D1117"/><rect x="12.25" y="9" width="7.5" height="14" rx="2" fill="#0D1117"/><rect x="22" y="9" width="7.5" height="14" rx="2" fill="#0D1117"/><path d="M5 14 V18 M14.75 14 V18 M24.5 14 V18"/></g></g>
+    <rect x="92" y="287" width="51.61" height="28" rx="14" fill="#0E2A33" stroke="#155E75"/>
+    <text x="117.81" y="305.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#67E8F9">NLP</text>
+    <rect x="463.34" y="288" width="102.66" height="26" rx="13" fill="#0D1117" stroke="#30363D"/>
+    <circle class="dotGlow dotGlow2" cx="478.34" cy="301" r="6.5" fill="#8B949E"/>
+    <circle cx="478.34" cy="301" r="3" fill="#8B949E"/>
+    <text x="552" y="305.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">BPE Tool</text>
+    <text x="40" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#F0F6FC">KomoTokenizer</text>
+    <text x="40" y="397" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#C9D1D9">BPE tokenizer with a desktop GUI, shaped by</text>
+    <text x="40" y="425" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#C9D1D9">Maring's agglutinative particles and affixes.</text>
+    <rect x="40" y="442" width="67.98" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="73.99" y="459.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Python</text>
+    <rect x="115.98" y="442" width="67.83" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="149.9" y="459.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Tkinter</text>
+    <rect x="191.81" y="442" width="48.72" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="216.17" y="459.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">BPE</text>
+  </g>
+  <g>
+    <title>HealthPulse Manipur — App Development</title>
+    <rect x="608" y="256" width="580" height="228" rx="18" fill="#161B22" stroke="#21262D"/>
+    <rect x="608" y="256" width="580" height="228" rx="18" fill="url(#projGlow)"/>
+    <rect class="halo halo3" x="608.5" y="256.5" width="579" height="227" rx="17.5" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+    <rect x="634" y="280" width="42" height="42" rx="11" fill="#0D1117" stroke="#155E75"/>
+    <g transform="translate(639,285)"><g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="24" height="24" rx="7" fill="#0D1117"/><path d="M7.5 16 H11.5 L14 10.5 L18 21 L20.5 16 H24.5"/></g></g>
+    <rect x="688" y="287" width="138.25" height="28" rx="14" fill="#112B3B" stroke="#155E75"/>
+    <text x="757.12" y="305.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#67E8F9">App Development</text>
+    <rect x="1044" y="288" width="118" height="26" rx="13" fill="#0D1117" stroke="#30363D"/>
+    <circle class="dotGlow dotGlow3" cx="1059" cy="301" r="6.5" fill="#22D3EE"/>
+    <circle cx="1059" cy="301" r="3" fill="#22D3EE"/>
+    <text x="1148" y="305.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">In progress</text>
+    <text x="636" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="29" font-weight="700" fill="#F0F6FC">HealthPulse Manipur</text>
+    <text x="636" y="397" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#C9D1D9">Healthcare app for patients, ASHA workers,</text>
+    <text x="636" y="425" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#C9D1D9">and doctors — built for accessible care.</text>
+    <rect x="636" y="442" width="59.11" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="665.55" y="459.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Kotlin</text>
+    <rect x="703.11" y="442" width="83.47" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="744.85" y="459.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Compose</text>
+    <rect x="794.58" y="442" width="77.53" height="26" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="833.35" y="459.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Firebase</text>
+  </g>
+  <g>
+    <title>Linux, Security &amp; Networking — daily building environment</title>
+    <rect x="12" y="500" width="1176" height="76" rx="16" fill="#161B22" stroke="#21262D"/>
+    <rect x="12.5" y="500.5" width="1175" height="75" rx="15.5" fill="none" stroke="#22D3EE" stroke-width="1.4" class="halo halo4"/>
+    <rect x="36" y="519" width="38" height="38" rx="10" fill="#0D1117" stroke="#155E75"/>
+    <g transform="translate(43,526)"><g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7 L11 12 L5 17 M13 17 H19"/></g></g>
+    <text x="90" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#F0F6FC">Linux, Security &amp; Networking</text>
+    <text x="90" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#8B949E">Daily driver for building, security research, and computer networking.</text>
+        <rect x="951.86" y="524" width="57.53" height="28" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="980.62" y="542.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Linux</text>
+    <rect x="1017.39" y="524" width="83.88" height="28" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="1059.33" y="542.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Kali Linux</text>
+    <rect x="1109.27" y="524" width="54.73" height="28" rx="8" fill="#0D1117" stroke="#30363D"/>
+    <text x="1136.63" y="542.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#C9D1D9">Bash</text>
+    <g clip-path="url(#stripClip)">
+      <g class="stripBeam"><rect x="0" y="573" width="200" height="2.2" rx="1.1" fill="url(#stripBeamGrad)"/></g>
+    </g>
+  </g>
+</svg>
