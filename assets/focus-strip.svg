@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140" role="img" aria-label="Focus areas: Cyber Security, NLP, Computer Networking, App Development, Vibe Coding">
+  <title>Focus areas: Cyber Security, NLP, Computer Networking, App Development, Vibe Coding</title>
+  <desc>Five focus areas of Maring Boy: Cyber Security, NLP, Computer Networking, App Development, Vibe Coding</desc>
+  <style>
+    @keyframes haloWave { 0%, 100% { opacity: 0.0; } 12% { opacity: 0.85; } 30% { opacity: 0.0; } }
+    @keyframes iconWave { 0%, 100% { transform: translateY(0px); } 12% { transform: translateY(-3px); } 30% { transform: translateY(0px); } }
+    @keyframes barWave { 0%, 100% { opacity: 0.25; } 12% { opacity: 1; } 30% { opacity: 0.25; } }
+    .halo0 { animation: haloWave 5.2s ease-in-out 0.00s infinite; }
+.ico0 { animation: iconWave 5.2s ease-in-out 0.00s infinite; }
+.bar0 { animation: barWave 5.2s ease-in-out 0.00s infinite; }
+    .halo1 { animation: haloWave 5.2s ease-in-out 0.85s infinite; }
+.ico1 { animation: iconWave 5.2s ease-in-out 0.85s infinite; }
+.bar1 { animation: barWave 5.2s ease-in-out 0.85s infinite; }
+    .halo2 { animation: haloWave 5.2s ease-in-out 1.70s infinite; }
+.ico2 { animation: iconWave 5.2s ease-in-out 1.70s infinite; }
+.bar2 { animation: barWave 5.2s ease-in-out 1.70s infinite; }
+    .halo3 { animation: haloWave 5.2s ease-in-out 2.55s infinite; }
+.ico3 { animation: iconWave 5.2s ease-in-out 2.55s infinite; }
+.bar3 { animation: barWave 5.2s ease-in-out 2.55s infinite; }
+    .halo4 { animation: haloWave 5.2s ease-in-out 3.40s infinite; }
+.ico4 { animation: iconWave 5.2s ease-in-out 3.40s infinite; }
+.bar4 { animation: barWave 5.2s ease-in-out 3.40s infinite; }
+  </style>
+  <g>
+    <title>Cyber Security</title>
+    <rect x="5" y="4" width="228" height="132" rx="16" fill="#161B22" stroke="#21262D"/>
+    <rect class="halo0" x="5.5" y="4.5" width="227" height="131" rx="15.5" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+    <g class="ico0" transform="translate(103,24)">
+      <g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5 L27.5 7.5 V15.5 C27.5 22.8 22.2 27.6 16 29.8 C9.8 27.6 4.5 22.8 4.5 15.5 V7.5 Z"/><path d="M11 15.8 L14.5 19.3 L21.2 12.6"/></g>
+    </g>
+    <text x="119" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#E6EDF3">Cyber Security</text>
+    <rect class="bar0" x="102" y="120" width="34" height="3" rx="1.5" fill="#22D3EE"/>
+  </g>
+  <g>
+    <title>NLP</title>
+    <rect x="245.5" y="4" width="228" height="132" rx="16" fill="#161B22" stroke="#21262D"/>
+    <rect class="halo1" x="246" y="4.5" width="227" height="131" rx="15.5" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+    <g class="ico1" transform="translate(343.5,24)">
+      <g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7 L8 18 M16 7 L24 18 M8 18 L16 27 M24 18 L16 27 M8 18 L24 18" stroke-opacity="0.65"/><circle cx="16" cy="7" r="3.4" fill="#161B22"/><circle cx="8" cy="18" r="3.4" fill="#161B22"/><circle cx="24" cy="18" r="3.4" fill="#161B22"/><circle cx="16" cy="27" r="3.4" fill="#161B22"/></g>
+    </g>
+    <text x="359.5" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#E6EDF3">NLP</text>
+    <rect class="bar1" x="342.5" y="120" width="34" height="3" rx="1.5" fill="#22D3EE"/>
+  </g>
+  <g>
+    <title>Computer Networking</title>
+    <rect x="486" y="4" width="228" height="132" rx="16" fill="#161B22" stroke="#21262D"/>
+    <rect class="halo2" x="486.5" y="4.5" width="227" height="131" rx="15.5" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+    <g class="ico2" transform="translate(584,24)">
+      <g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5.5" ry="12"/><path d="M4.2 16 H27.8"/></g>
+    </g>
+    <text x="600" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#E6EDF3">Computer Networking</text>
+    <rect class="bar2" x="583" y="120" width="34" height="3" rx="1.5" fill="#22D3EE"/>
+  </g>
+  <g>
+    <title>App Development</title>
+    <rect x="726.5" y="4" width="228" height="132" rx="16" fill="#161B22" stroke="#21262D"/>
+    <rect class="halo3" x="727" y="4.5" width="227" height="131" rx="15.5" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+    <g class="ico3" transform="translate(824.5,24)">
+      <g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="3" width="15" height="26" rx="3.5"/><path d="M13.5 12.5 L11 15.5 L13.5 18.5 M18.5 12.5 L21 15.5 L18.5 18.5"/><path d="M14 25.5 H18"/></g>
+    </g>
+    <text x="840.5" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#E6EDF3">App Development</text>
+    <rect class="bar3" x="823.5" y="120" width="34" height="3" rx="1.5" fill="#22D3EE"/>
+  </g>
+  <g>
+    <title>Vibe Coding</title>
+    <rect x="967" y="4" width="228" height="132" rx="16" fill="#161B22" stroke="#21262D"/>
+    <rect class="halo4" x="967.5" y="4.5" width="227" height="131" rx="15.5" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+    <g class="ico4" transform="translate(1065,24)">
+      <g fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 3 L7.5 17.5 H14.5 L13 29 L24.5 13.5 H17.5 Z"/></g>
+    </g>
+    <text x="1081" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#E6EDF3">Vibe Coding</text>
+    <rect class="bar4" x="1064" y="120" width="34" height="3" rx="1.5" fill="#22D3EE"/>
+  </g>
+</svg>

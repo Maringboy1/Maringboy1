@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="46" viewBox="0 0 220 46" role="img" aria-label="KomoStore website — komostore.vercel.app">
+  <title>KomoStore website — komostore.vercel.app</title>
+  <desc>KomoStore website — komostore.vercel.app</desc>
+  <style>
+    @keyframes borderPulse { 0%, 100% { opacity: 0.22; } 50% { opacity: 0.85; } }
+    .borderPulse { animation: borderPulse 3.2s ease-in-out infinite; }
+    @keyframes arrowNudge { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(3px); } }
+    .arrowMove { animation: arrowNudge 2.2s ease-in-out infinite; }
+  </style>
+  <rect x="0.75" y="0.75" width="218.5" height="44.5" rx="22.25" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+  <rect class="borderPulse" x="0.75" y="0.75" width="218.5" height="44.5" rx="22.25" fill="none" stroke="#22D3EE" stroke-width="1.5"/>
+  <g transform="translate(39.36,13) scale(0.83)">
+    <g fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12 H21.5"/></g>
+  </g>
+  <text x="68.36" y="29" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#F0F6FC">KomoStore</text>
+  <g class="arrowMove">
+    <path d="M166.64 23 H177.64 M173.64 19 L177.64 23 L173.64 27"
+          fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
