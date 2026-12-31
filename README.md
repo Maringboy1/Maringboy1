@@ -1,6 +1,7 @@
 <div align="center">
 <img src="./assets/maring-boy-modern-hero.gif" width="100%" alt="Maring Boy — Creator of MaringGPT" /><br/>
-<a href="https://github.com/Maringboy1"><img src="./assets/btn-github.svg" width="220" alt="GitHub — @Maringboy1" /></a>&nbsp;&nbsp;<a href="https://komostore.vercel.app/"><img src="./assets/btn-website.svg" width="220" alt="KomoStore — komostore.vercel.app" /></a>
+<a href="https://github.com/Maringboy1"><img src="./assets/btn-github.svg" width="220" alt="GitHub — @Maringboy1" /></a>&nbsp;&nbsp;<a href="https://komostore.vercel.app/"><img src="./assets/btn-website.svg" width="220" alt="KomoStore — komostore.vercel.app" /></a><br/>
+<a href="https://x.com/maringboy99"><img src="./assets/btn-x.svg" width="220" alt="X — @maringboy99" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/komomoko/"><img src="./assets/btn-linkedin.svg" width="220" alt="LinkedIn — komomoko" /></a>&nbsp;&nbsp;<a href="https://www.youtube.com/@maringnagaboy"><img src="./assets/btn-youtube.svg" width="220" alt="YouTube — @maringnagaboy" /></a>
 </div>
 
 ## About
