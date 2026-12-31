@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-label="How text generation works — autoregressive next-token prediction">
+  <title>How text generation works — autoregressive next-token prediction</title>
+  <desc>Autoregressive text generation loop: real cl100k_base context tokens map to embedding vectors, pass through Transformer self-attention layers, produce illustrative softmax probabilities over candidate next tokens, sample the winning token, and feed it back into the context.</desc>
+  <style>
+  @keyframes tghalo1 {
+    0% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 0.85; transform: scale(1.35); }
+    100% { opacity: 0.3; transform: scale(0.8); }
+  }
+  .tghalo1 { animation-name: tghalo1; animation-duration: 4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tggenChipPulse2 {
+    0% { opacity: 0.35; }
+    20% { opacity: 0.35; }
+    28% { opacity: 1; }
+    80% { opacity: 0.85; }
+    94% { opacity: 0.35; }
+    100% { opacity: 0.35; }
+  }
+  .tggenChipPulse2 { animation-name: tggenChipPulse2; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgcursorBlink3 {
+    0% { opacity: 1; }
+    25% { opacity: 1; }
+    30% { opacity: 0.15; }
+    55% { opacity: 0.15; }
+    60% { opacity: 1; }
+    100% { opacity: 1; }
+  }
+  .tgcursorBlink3 { animation-name: tgcursorBlink3; animation-duration: 4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_0_0_04 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_0_0_04 { animation-name: tgemb_0_0_04; animation-duration: 4s; animation-delay: -0.00s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_0_0_15 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_0_0_15 { animation-name: tgemb_0_0_15; animation-duration: 4s; animation-delay: -0.22s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_0_0_26 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_0_0_26 { animation-name: tgemb_0_0_26; animation-duration: 4s; animation-delay: -0.44s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_0_0_37 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_0_0_37 { animation-name: tgemb_0_0_37; animation-duration: 4s; animation-delay: -0.66s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_0_1_08 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_0_1_08 { animation-name: tgemb_0_1_08; animation-duration: 4s; animation-delay: -0.30s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_0_1_19 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_0_1_19 { animation-name: tgemb_0_1_19; animation-duration: 4s; animation-delay: -0.52s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_0_1_210 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_0_1_210 { animation-name: tgemb_0_1_210; animation-duration: 4s; animation-delay: -0.74s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_0_1_311 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_0_1_311 { animation-name: tgemb_0_1_311; animation-duration: 4s; animation-delay: -0.96s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_1_0_012 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_1_0_012 { animation-name: tgemb_1_0_012; animation-duration: 4s; animation-delay: -0.55s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_1_0_113 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_1_0_113 { animation-name: tgemb_1_0_113; animation-duration: 4s; animation-delay: -0.77s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_1_0_214 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_1_0_214 { animation-name: tgemb_1_0_214; animation-duration: 4s; animation-delay: -0.99s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_1_0_315 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_1_0_315 { animation-name: tgemb_1_0_315; animation-duration: 4s; animation-delay: -1.21s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_1_1_016 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_1_1_016 { animation-name: tgemb_1_1_016; animation-duration: 4s; animation-delay: -0.85s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_1_1_117 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_1_1_117 { animation-name: tgemb_1_1_117; animation-duration: 4s; animation-delay: -1.07s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_1_1_218 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_1_1_218 { animation-name: tgemb_1_1_218; animation-duration: 4s; animation-delay: -1.29s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_1_1_319 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_1_1_319 { animation-name: tgemb_1_1_319; animation-duration: 4s; animation-delay: -1.51s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_2_0_020 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_2_0_020 { animation-name: tgemb_2_0_020; animation-duration: 4s; animation-delay: -1.10s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_2_0_121 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_2_0_121 { animation-name: tgemb_2_0_121; animation-duration: 4s; animation-delay: -1.32s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_2_0_222 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_2_0_222 { animation-name: tgemb_2_0_222; animation-duration: 4s; animation-delay: -1.54s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_2_0_323 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_2_0_323 { animation-name: tgemb_2_0_323; animation-duration: 4s; animation-delay: -1.76s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_2_1_024 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_2_1_024 { animation-name: tgemb_2_1_024; animation-duration: 4s; animation-delay: -1.40s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_2_1_125 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_2_1_125 { animation-name: tgemb_2_1_125; animation-duration: 4s; animation-delay: -1.62s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_2_1_226 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_2_1_226 { animation-name: tgemb_2_1_226; animation-duration: 4s; animation-delay: -1.84s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgemb_2_1_327 {
+    0% { opacity: 0.12; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.12; }
+  }
+  .tgemb_2_1_327 { animation-name: tgemb_2_1_327; animation-duration: 4s; animation-delay: -2.06s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgattn028 {
+    0% { opacity: 0.14; }
+    50% { opacity: 0.95; }
+    100% { opacity: 0.14; }
+  }
+  .tgattn028 { animation-name: tgattn028; animation-duration: 4s; animation-delay: -0.00s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgattn129 {
+    0% { opacity: 0.14; }
+    50% { opacity: 0.95; }
+    100% { opacity: 0.14; }
+  }
+  .tgattn129 { animation-name: tgattn129; animation-duration: 4s; animation-delay: -0.50s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgattn230 {
+    0% { opacity: 0.14; }
+    50% { opacity: 0.95; }
+    100% { opacity: 0.14; }
+  }
+  .tgattn230 { animation-name: tgattn230; animation-duration: 4s; animation-delay: -1.00s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgattn331 {
+    0% { opacity: 0.14; }
+    50% { opacity: 0.95; }
+    100% { opacity: 0.14; }
+  }
+  .tgattn331 { animation-name: tgattn331; animation-duration: 4s; animation-delay: -1.50s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgattn432 {
+    0% { opacity: 0.14; }
+    50% { opacity: 0.95; }
+    100% { opacity: 0.14; }
+  }
+  .tgattn432 { animation-name: tgattn432; animation-duration: 4s; animation-delay: -2.00s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgattn533 {
+    0% { opacity: 0.14; }
+    50% { opacity: 0.95; }
+    100% { opacity: 0.14; }
+  }
+  .tgattn533 { animation-name: tgattn533; animation-duration: 4s; animation-delay: -2.50s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tglayerPulse34 {
+    0% { opacity: 0; transform: translate(0px, 60px); }
+    15% { opacity: 0.95; transform: translate(0px, 52px); }
+    85% { opacity: 0.95; transform: translate(0px, 4px); }
+    96% { opacity: 0; transform: translate(0px, 0px); }
+    100% { opacity: 0; transform: translate(0px, 60px); }
+  }
+  .tglayerPulse34 { animation-name: tglayerPulse34; animation-duration: 2s; animation-iteration-count: infinite; animation-timing-function: linear; }
+  @keyframes tgbar035 {
+    0% { transform: scaleX(0.06); }
+    20% { transform: scaleX(0.06); }
+    34% { transform: scaleX(1); }
+    88% { transform: scaleX(1); }
+    100% { transform: scaleX(0.06); }
+  }
+  .tgbar035 { animation-name: tgbar035; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgpct036 {
+    0% { opacity: 0.45; }
+    20% { opacity: 0.45; }
+    34% { opacity: 1; }
+    100% { opacity: 0.45; }
+  }
+  .tgpct036 { animation-name: tgpct036; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgbar137 {
+    0% { transform: scaleX(0.06); }
+    26% { transform: scaleX(0.06); }
+    40% { transform: scaleX(1); }
+    88% { transform: scaleX(1); }
+    100% { transform: scaleX(0.06); }
+  }
+  .tgbar137 { animation-name: tgbar137; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgpct138 {
+    0% { opacity: 0.45; }
+    26% { opacity: 0.45; }
+    40% { opacity: 1; }
+    100% { opacity: 0.45; }
+  }
+  .tgpct138 { animation-name: tgpct138; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgbar239 {
+    0% { transform: scaleX(0.06); }
+    32% { transform: scaleX(0.06); }
+    46% { transform: scaleX(1); }
+    88% { transform: scaleX(1); }
+    100% { transform: scaleX(0.06); }
+  }
+  .tgbar239 { animation-name: tgbar239; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgpct240 {
+    0% { opacity: 0.45; }
+    32% { opacity: 0.45; }
+    46% { opacity: 1; }
+    100% { opacity: 0.45; }
+  }
+  .tgpct240 { animation-name: tgpct240; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgbar341 {
+    0% { transform: scaleX(0.06); }
+    38% { transform: scaleX(0.06); }
+    52% { transform: scaleX(1); }
+    88% { transform: scaleX(1); }
+    100% { transform: scaleX(0.06); }
+  }
+  .tgbar341 { animation-name: tgbar341; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgpct342 {
+    0% { opacity: 0.45; }
+    38% { opacity: 0.45; }
+    52% { opacity: 1; }
+    100% { opacity: 0.45; }
+  }
+  .tgpct342 { animation-name: tgpct342; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgwinGlow43 {
+    0% { opacity: 0; }
+    34% { opacity: 0; }
+    44% { opacity: 1; }
+    86% { opacity: 1; }
+    94% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .tgwinGlow43 { animation-name: tgwinGlow43; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgbigGlow44 {
+    0% { opacity: 0.2; transform: scale(1); }
+    36% { opacity: 0.2; transform: scale(1); }
+    48% { opacity: 1; transform: scale(1.04); }
+    56% { opacity: 0.6; transform: scale(1); }
+    86% { opacity: 0.5; transform: scale(1); }
+    100% { opacity: 0.2; transform: scale(1); }
+  }
+  .tgbigGlow44 { animation-name: tgbigGlow44; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgtempKnob45 {
+    0% { transform: translate(0px, 0px); }
+    50% { transform: translate(-18px, 0px); }
+    100% { transform: translate(0px, 0px); }
+  }
+  .tgtempKnob45 { animation-name: tgtempKnob45; animation-duration: 8s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgtoppKnob46 {
+    0% { transform: translate(0px, 0px); }
+    50% { transform: translate(-10px, 0px); }
+    100% { transform: translate(0px, 0px); }
+  }
+  .tgtoppKnob46 { animation-name: tgtoppKnob46; animation-duration: 8s; animation-delay: -4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgflowDot047 {
+    0% { opacity: 0; transform: translate(0px, 0px); }
+    20% { opacity: 1; transform: translate(4px, 0px); }
+    80% { opacity: 1; transform: translate(20px, 0px); }
+    92% { opacity: 0; transform: translate(28px, 0px); }
+    100% { opacity: 0; transform: translate(0px, 0px); }
+  }
+  .tgflowDot047 { animation-name: tgflowDot047; animation-duration: 2s; animation-delay: 0.0s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgflowDot148 {
+    0% { opacity: 0; transform: translate(0px, 0px); }
+    20% { opacity: 1; transform: translate(4px, 0px); }
+    80% { opacity: 1; transform: translate(20px, 0px); }
+    92% { opacity: 0; transform: translate(28px, 0px); }
+    100% { opacity: 0; transform: translate(0px, 0px); }
+  }
+  .tgflowDot148 { animation-name: tgflowDot148; animation-duration: 2s; animation-delay: -0.4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgflowDot249 {
+    0% { opacity: 0; transform: translate(0px, 0px); }
+    20% { opacity: 1; transform: translate(4px, 0px); }
+    80% { opacity: 1; transform: translate(20px, 0px); }
+    92% { opacity: 0; transform: translate(28px, 0px); }
+    100% { opacity: 0; transform: translate(0px, 0px); }
+  }
+  .tgflowDot249 { animation-name: tgflowDot249; animation-duration: 2s; animation-delay: -0.8s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes tgwireFlow50 {
+    0% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -52; }
+  }
+  .tgwireFlow50 { animation-name: tgwireFlow50; animation-duration: 2s; animation-iteration-count: infinite; animation-timing-function: linear; }
+  @keyframes tgloopOrb51 {
+    0% { opacity: 0; transform: translate(0px, 0px); }
+    4% { opacity: 1; transform: translate(0px, 0px); }
+    16% { opacity: 1; transform: translate(0px, 64px); }
+    80% { opacity: 1; transform: translate(-900px, 64px); }
+    91% { opacity: 1; transform: translate(-900px, 0px); }
+    94% { opacity: 0; transform: translate(-900px, 0px); }
+    100% { opacity: 0; transform: translate(0px, 0px); }
+  }
+  .tgloopOrb51 { animation-name: tgloopOrb51; animation-duration: 8s; animation-iteration-count: infinite; animation-timing-function: linear; }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { animation: none !important; }
+  }
+  </style>
+
+  <defs>
+<linearGradient id="tgBg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="620"><stop offset="0%" stop-color="#0D1117"/><stop offset="65%" stop-color="#0E1720"/><stop offset="100%" stop-color="#0F1F28"/></linearGradient>
+<radialGradient id="tgGlow" gradientUnits="userSpaceOnUse" cx="110" cy="70" r="460"><stop offset="0%" stop-color="#0891B2" stop-opacity="0.13"/><stop offset="100%" stop-color="#0891B2" stop-opacity="0"/></radialGradient>
+<linearGradient id="tgRule" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="1168" y2="0"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/><stop offset="20%" stop-color="#22D3EE" stop-opacity="0.28"/><stop offset="80%" stop-color="#22D3EE" stop-opacity="0.28"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
+<clipPath id="tgClip"><rect x="0.75" y="0.75" width="1198.5" height="618.5" rx="19"/></clipPath>
+<rect id="tgHdrL" x="28" y="16" width="848" height="40"/>
+<rect id="tgHdrS" x="26" y="54" width="1148" height="38"/>
+<rect id="tgCtxNote" x="812" y="114" width="344" height="56"/>
+<linearGradient id="tgBarGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0891B2"/><stop offset="100%" stop-color="#22D3EE"/></linearGradient>
+  </defs>
+<rect x="0.75" y="0.75" width="1198.5" height="618.5" rx="20" fill="url(#tgBg)" stroke="#21262D" stroke-width="1.5" id="tgOuter"/>
+<g clip-path="url(#tgClip)">
+<rect x="0" y="0" width="1200" height="620" rx="0" fill="url(#tgGlow)"/>
+</g>
+<rect x="32" y="95" width="1136" height="1.5" rx="0" fill="url(#tgRule)"/>
+<circle cx="48" cy="38" r="9" fill="#22D3EE" class="tghalo1" style="transform-box: fill-box; transform-origin: center;"/>
+<circle cx="48" cy="38" r="4" fill="#22D3EE"/>
+<text x="64" y="44" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#67E8F9" letter-spacing="1.3" data-box="tgHdrL">TEXT GENERATION · NEXT-TOKEN PREDICTION</text>
+<rect x="892" y="22" width="276" height="32" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.2" id="tgPill"/>
+<text x="1030" y="43.5" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#C9D1D9" text-anchor="middle" data-box="tgPill">Illustrative probabilities</text>
+<text x="32" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="19" fill="#C9D1D9" data-box="tgHdrS">A language model scores the next token, picks one, and appends it back to the input context.</text>
+<rect x="32" y="108" width="1136" height="70" rx="14" fill="#161B22" stroke="#21262D" stroke-width="1.4" id="tgCtx"/>
+<text x="52" y="137" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="19" font-weight="600" fill="#F0F6FC" data-box="tgCtx">Context</text>
+<text x="52" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" fill="#8B949E" data-box="tgCtx">prompt + generated</text>
+<rect x="240" y="122" width="112" height="42" rx="10" fill="#0E2A33" stroke="#155E75" stroke-width="1.4" id="tgChip_Large"/>
+<text x="296" y="150" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="20" fill="#F0F6FC" text-anchor="middle" data-box="tgChip_Large">Large</text>
+<rect x="366" y="122" width="150" height="42" rx="10" fill="#0E2A33" stroke="#155E75" stroke-width="1.4" id="tgChip_language"/>
+<rect x="381.8" y="141.5" width="12" height="3" rx="1.5" fill="#67E8F9"/>
+<text x="451" y="150" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="20" fill="#F0F6FC" text-anchor="middle" data-box="tgChip_language">language</text>
+<rect x="530" y="122" width="136" height="42" rx="10" fill="#0E2A33" stroke="#155E75" stroke-width="1.4" id="tgChip_models"/>
+<rect x="551.1" y="141.5" width="12" height="3" rx="1.5" fill="#67E8F9"/>
+<text x="608" y="150" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="20" fill="#F0F6FC" text-anchor="middle" data-box="tgChip_models">models</text>
+<rect x="680" y="122" width="104" height="42" rx="10" fill="#0F2A24" stroke="#34D399" stroke-width="1.8" id="tgGenChip"/>
+<rect x="703.55" y="141.5" width="12" height="3" rx="1.5" fill="#6EE7B7"/>
+<text x="742" y="150" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="20" fill="#A7F3D0" text-anchor="middle" data-box="tgGenChip">are</text>
+<rect x="680.75" y="122.75" width="102.5" height="40.5" rx="9.5" fill="none" stroke="#6EE7B7" stroke-width="2" class="tggenChipPulse2"/>
+<rect x="796" y="127" width="3" height="32" rx="1.5" fill="#22D3EE" class="tgcursorBlink3"/>
+<text x="1148" y="150" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#C9D1D9" text-anchor="end" data-box="tgCtxNote">context grows 1 token at a time</text>
+<rect x="32" y="198" width="264" height="294" rx="16" fill="#161B22" stroke="#21262D" stroke-width="1.5" id="tgCard1"/>
+<rect x="330" y="198" width="276" height="294" rx="16" fill="#161B22" stroke="#21262D" stroke-width="1.5" id="tgCard2"/>
+<rect x="640" y="198" width="286" height="294" rx="16" fill="#161B22" stroke="#21262D" stroke-width="1.5" id="tgCard3"/>
+<rect x="960" y="198" width="208" height="294" rx="16" fill="#161B22" stroke="#21262D" stroke-width="1.5" id="tgCard4"/>
+<text x="52" y="234" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="600" fill="#F0F6FC" data-box="tgCard1">1. Token + Embed</text>
+<text x="52" y="259" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" fill="#8B949E" data-box="tgCard1">token IDs to vectors</text>
+<rect x="52" y="286" width="86" height="44" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1.2" id="tgIdBox0"/>
+<text x="95" y="314" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#67E8F9" text-anchor="middle" data-box="tgIdBox0">35353</text>
+<path d="M144 308 H162 M157 303 L162 308 L157 313" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="170" y="289" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="170" y="289" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_0_0_04"/>
+<rect x="195" y="289" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="195" y="289" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_0_0_15"/>
+<rect x="220" y="289" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="220" y="289" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_0_0_26"/>
+<rect x="245" y="289" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="245" y="289" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_0_0_37"/>
+<rect x="170" y="309" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="170" y="309" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_0_1_08"/>
+<rect x="195" y="309" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="195" y="309" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_0_1_19"/>
+<rect x="220" y="309" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="220" y="309" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_0_1_210"/>
+<rect x="245" y="309" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="245" y="309" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_0_1_311"/>
+<rect x="52" y="348" width="86" height="44" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1.2" id="tgIdBox1"/>
+<text x="95" y="376" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#67E8F9" text-anchor="middle" data-box="tgIdBox1">4221</text>
+<path d="M144 370 H162 M157 365 L162 370 L157 375" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="170" y="351" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="170" y="351" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_1_0_012"/>
+<rect x="195" y="351" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="195" y="351" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_1_0_113"/>
+<rect x="220" y="351" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="220" y="351" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_1_0_214"/>
+<rect x="245" y="351" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="245" y="351" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_1_0_315"/>
+<rect x="170" y="371" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="170" y="371" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_1_1_016"/>
+<rect x="195" y="371" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="195" y="371" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_1_1_117"/>
+<rect x="220" y="371" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="220" y="371" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_1_1_218"/>
+<rect x="245" y="371" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="245" y="371" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_1_1_319"/>
+<rect x="52" y="410" width="86" height="44" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1.2" id="tgIdBox2"/>
+<text x="95" y="438" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#67E8F9" text-anchor="middle" data-box="tgIdBox2">4211</text>
+<path d="M144 432 H162 M157 427 L162 432 L157 437" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="170" y="413" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="170" y="413" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_2_0_020"/>
+<rect x="195" y="413" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="195" y="413" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_2_0_121"/>
+<rect x="220" y="413" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="220" y="413" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_2_0_222"/>
+<rect x="245" y="413" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="245" y="413" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_2_0_323"/>
+<rect x="170" y="433" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="170" y="433" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_2_1_024"/>
+<rect x="195" y="433" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="195" y="433" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_2_1_125"/>
+<rect x="220" y="433" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="220" y="433" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_2_1_226"/>
+<rect x="245" y="433" width="20" height="15" rx="3" fill="#112B3B"/>
+<rect x="245" y="433" width="20" height="15" rx="3" fill="#22D3EE" opacity="0.3" class="tgemb_2_1_327"/>
+<text x="52" y="478" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#67E8F9" data-box="tgCard1">3 tokens · real IDs</text>
+<text x="350" y="234" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="600" fill="#F0F6FC" data-box="tgCard2">2. Transformer</text>
+<text x="350" y="259" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" fill="#8B949E" data-box="tgCard2">self-attention + FFN</text>
+<path d="M384 346 Q412.0 259.9 440 346" fill="none" stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" class="tgattn028"/>
+<path d="M440 346 Q468.0 259.9 496 346" fill="none" stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" class="tgattn129"/>
+<path d="M496 346 Q524.0 259.9 552 346" fill="none" stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" class="tgattn230"/>
+<path d="M384 346 Q440.0 221.8 496 346" fill="none" stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" class="tgattn331"/>
+<path d="M440 346 Q496.0 221.8 552 346" fill="none" stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" class="tgattn432"/>
+<path d="M384 346 Q468.0 183.8 552 346" fill="none" stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" class="tgattn533"/>
+<circle cx="384" cy="354" r="11" fill="#0E2A33" stroke="#22D3EE" stroke-width="2"/>
+<circle cx="384" cy="354" r="3.5" fill="#67E8F9"/>
+<circle cx="440" cy="354" r="11" fill="#0E2A33" stroke="#22D3EE" stroke-width="2"/>
+<circle cx="440" cy="354" r="3.5" fill="#67E8F9"/>
+<circle cx="496" cy="354" r="11" fill="#0E2A33" stroke="#22D3EE" stroke-width="2"/>
+<circle cx="496" cy="354" r="3.5" fill="#67E8F9"/>
+<circle cx="552" cy="354" r="11" fill="#0E2A33" stroke="#22D3EE" stroke-width="2"/>
+<circle cx="552" cy="354" r="3.5" fill="#67E8F9"/>
+<rect x="370" y="446" width="196" height="24" rx="7" fill="#0D1117" stroke="#155E75" stroke-width="1.2" id="tgL1"/>
+<text x="468" y="463" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#C9D1D9" text-anchor="middle" data-box="tgL1">Layer 1</text>
+<rect x="370" y="418" width="196" height="24" rx="7" fill="#0D1117" stroke="#155E75" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="370" y="390" width="196" height="24" rx="7" fill="#0D1117" stroke="#155E75" stroke-width="1.2" id="tgLL"/>
+<text x="468" y="407" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#C9D1D9" text-anchor="middle" data-box="tgLL">Layer L</text>
+<rect x="377" y="394" width="4.5" height="12" rx="2.2" fill="#67E8F9" class="tglayerPulse34"/>
+<text x="350" y="485" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#67E8F9" data-box="tgCard2">contextual vectors</text>
+<text x="660" y="234" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="600" fill="#F0F6FC" data-box="tgCard3">3. Softmax probs</text>
+<text x="660" y="259" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" fill="#8B949E" data-box="tgCard3">over vocabulary tokens</text>
+<text x="660" y="301" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" font-weight="700" fill="#F0F6FC" data-box="tgCard3">are</text>
+<rect x="766" y="282" width="106" height="26" rx="6" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+<rect x="766" y="282" width="50.88" height="26" rx="6" fill="url(#tgBarGrad)" class="tgbar035" style="transform-box: fill-box; transform-origin: left center;"/>
+<text x="918" y="301" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" font-weight="700" fill="#67E8F9" text-anchor="end" class="tgpct036" data-box="tgCard3">48%</text>
+<text x="660" y="343" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#C9D1D9" data-box="tgCard3">predict</text>
+<rect x="766" y="324" width="106" height="26" rx="6" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+<rect x="766" y="324" width="30.74" height="26" rx="6" fill="#155E75" class="tgbar137" style="transform-box: fill-box; transform-origin: left center;"/>
+<text x="918" y="343" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#C9D1D9" text-anchor="end" class="tgpct138" data-box="tgCard3">29%</text>
+<text x="660" y="385" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#C9D1D9" data-box="tgCard3">process</text>
+<rect x="766" y="366" width="106" height="26" rx="6" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+<rect x="766" y="366" width="15.9" height="26" rx="6" fill="#155E75" class="tgbar239" style="transform-box: fill-box; transform-origin: left center;"/>
+<text x="918" y="385" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#C9D1D9" text-anchor="end" class="tgpct240" data-box="tgCard3">15%</text>
+<text x="660" y="427" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#C9D1D9" data-box="tgCard3">use</text>
+<rect x="766" y="408" width="106" height="26" rx="6" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+<rect x="766" y="408" width="8.48" height="26" rx="6" fill="#155E75" class="tgbar341" style="transform-box: fill-box; transform-origin: left center;"/>
+<text x="918" y="427" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="17" fill="#C9D1D9" text-anchor="end" class="tgpct342" data-box="tgCard3">8%</text>
+<rect x="765" y="281" width="108" height="28" rx="7" fill="none" stroke="#67E8F9" stroke-width="1.8" opacity="0" class="tgwinGlow43"/>
+<text x="660" y="478" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#67E8F9" data-box="tgCard3">sum(p) = 1.00</text>
+<text x="976" y="234" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="600" fill="#F0F6FC" data-box="tgCard4">4. Pick token</text>
+<text x="976" y="259" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" fill="#8B949E" data-box="tgCard4">sample &amp; append</text>
+<rect x="980" y="292" width="168" height="88" rx="16" fill="#0F2A24" stroke="#34D399" stroke-width="1.8"/>
+<rect x="978" y="290" width="172" height="92" rx="18" fill="none" stroke="#6EE7B7" stroke-width="2.4" opacity="0.3" class="tgbigGlow44" style="transform-box: fill-box; transform-origin: center;"/>
+<rect x="1014" y="332" width="14" height="3.5" rx="1.75" fill="#6EE7B7"/>
+<text x="1078" y="348" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="32" font-weight="700" fill="#A7F3D0" text-anchor="middle" data-box="tgCard4">are</text>
+<text x="1064" y="404" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#6EE7B7" text-anchor="middle" data-box="tgCard4">next token</text>
+<text x="976" y="442" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#8B949E" data-box="tgCard4">temp</text>
+<rect x="1034" y="433" width="114" height="6" rx="3" fill="#30363D"/>
+<circle cx="1084" cy="436" r="7" fill="#22D3EE" stroke="#0D1117" stroke-width="1.5" class="tgtempKnob45"/>
+<text x="976" y="476" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#8B949E" data-box="tgCard4">top-p</text>
+<rect x="1034" y="467" width="114" height="6" rx="3" fill="#30363D"/>
+<circle cx="1130" cy="470" r="7" fill="#A78BFA" stroke="#0D1117" stroke-width="1.5" class="tgtoppKnob46"/>
+<path d="M298 345 H324 M317 338 L324 345 L317 352" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="296" cy="345" r="4" fill="#A5F3FC" class="tgflowDot047"/>
+<path d="M608 345 H634 M627 338 L634 345 L627 352" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="606" cy="345" r="4" fill="#A5F3FC" class="tgflowDot148"/>
+<path d="M928 345 H954 M947 338 L954 345 L947 352" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="926" cy="345" r="4" fill="#A5F3FC" class="tgflowDot249"/>
+<path d="M1064 492 V540 Q1064 556 1048 556 H180 Q164 556 164 540 V494" fill="none" stroke="#155E75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1064 492 V540 Q1064 556 1048 556 H180 Q164 556 164 540 V494" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 16" class="tgwireFlow50"/>
+<path d="M1057 526 L1064 534 L1071 526" fill="none" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M264 549 L256 556 L264 563" fill="none" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M157 514 L164 506 L171 514" fill="none" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="290" y="536" width="640" height="40" rx="20" fill="#0D1117" stroke="#155E75" stroke-width="1.3" id="tgWirePill"/>
+<text x="610" y="562" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#67E8F9" text-anchor="middle" data-box="tgWirePill">Append &quot; are&quot; to context, then repeat until EOS token</text>
+<g transform="translate(1064, 492)"><g class="tgloopOrb51" opacity="0"><circle cx="0" cy="0" r="10" fill="#22D3EE" opacity="0.25"/><circle cx="0" cy="0" r="5" fill="#A5F3FC"/></g></g>
+<text x="32" y="606" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#8B949E" data-box="tgOuter">Context tokens/IDs: real cl100k_base (tiktoken) · Probabilities: illustrative</text>
+<text x="1168" y="606" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="16" fill="#67E8F9" text-anchor="end" data-box="tgOuter">P(next | context)</text>
+</svg>
